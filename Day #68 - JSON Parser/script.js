@@ -39,7 +39,15 @@ function buildTree(obj, parentElement, key) {
             }
         };
     } else {
-        item.innerHTML = '<span class="key">' + key + ': </span>' + '<span class="' + getType(obj) + '">' + obj + '</span>';
+        const keySpan = document.createElement('span');
+        keySpan.className = 'key';
+        keySpan.textContent = key + ': ';
+        item.appendChild(keySpan);
+
+        const valueSpan = document.createElement('span');
+        valueSpan.className = getType(obj);
+        valueSpan.textContent = String(obj);
+        item.appendChild(valueSpan);
     }
 }
 
